@@ -1,26 +1,69 @@
+<p align="center"><img src="img/portada.png" alt="Black–Scholes con una caminata cuántica · Qiskit Fall Fest 2025 · 1.er lugar" width="100%"></p>
+
+<p align="center">
+<a href="hackathon/black_scholes_2025.ipynb"><b>Cuaderno</b></a> ·
+<a href="https://colab.research.google.com/github/Alexisp7/Qiskit-Fall-Fest-2025/blob/main/hackathon/black_scholes_2025.ipynb"><b>Abrir en Colab</b></a> ·
+<a href="hackathon/presentacion.pdf"><b>Presentación</b></a> ·
+<a href="hackathon/notas.pdf"><b>Notas</b></a> ·
+<a href="https://alexisfisteo.vercel.app/blackscholes.html"><b>Página del proyecto</b></a>
+</p>
+
 # Black–Scholes con una caminata cuántica
 
-**Hackathon Qiskit Fall Fest 2025 · IBM Quantum · 1.er lugar**
+**Hackathon Qiskit Fall Fest 2025 · IBM Quantum · 1.er lugar (Track 1)**
 
-El modelo de Black–Scholes valora una opción promediando muchos futuros posibles del precio, generados con ruido browniano. En este proyecto ese ruido sale de un circuito cuántico: un qubit moneda con compuerta Hadamard decide en cada paso si un registro de 10 qubits suma o resta 1. Las posiciones medidas, estandarizadas, reemplazan a las muestras gaussianas de una simulación de Monte Carlo.
-
-[Cuaderno del hackathon](hackathon/black_scholes_2025.ipynb) · [Abrir en Colab](https://colab.research.google.com/github/Alexisp7/Qiskit-Fall-Fest-2025/blob/main/hackathon/black_scholes_2025.ipynb) · [Notas del proyecto](https://alexisfisteo.vercel.app/blackscholes.html)
+Para valorar una opción financiera, el modelo de Black–Scholes promedia muchos futuros posibles del precio, cada uno empujado por ruido aleatorio. En este proyecto ese ruido no sale de un generador clásico, sino de un circuito cuántico: un qubit «moneda» con compuerta Hadamard decide en cada paso si un registro de 10 qubits suma o resta 1. Las posiciones que se miden, estandarizadas, reemplazan a las muestras gaussianas de una simulación de Monte Carlo, y con ellas se calcula el precio de una opción de compra (call) y una de venta (put).
 
 ## Resultados
 
-Caminante de 10 qubits de posición, 10 pasos y 200 mediciones (semilla 2025). Opción europea con precio actual 100, precio de ejercicio 100, plazo de 5 años, tasa del 2 % y volatilidad del 20 %.
+Caminante de 10 qubits de posición, 10 pasos y 200 mediciones en el simulador de Qiskit Aer (semilla 2025). Opción europea con precio actual 100, precio de ejercicio 100, plazo de 5 años, tasa libre de riesgo del 2 % y volatilidad del 20 %.
 
 | Método | Call | Put |
 | --- | ---: | ---: |
-| Caminante cuántico (200 muestras) | 25,49 | 14,87 |
-| Monte Carlo gaussiano (200 muestras) | 23,83 | 13,83 |
-| Fórmula de Black–Scholes | 22,02 | 12,51 |
+| Caminante cuántico · 200 muestras | **25,49** | **14,87** |
+| Monte Carlo gaussiano · 200 muestras | 23,83 | 13,83 |
+| Fórmula exacta de Black–Scholes | 22,02 | 12,51 |
 
-![Distribución medida del caminante cuántico tras 10 pasos](img/caminante_hadamard.png)
+<p align="center"><img src="img/caminante_hadamard.png" alt="Distribución medida del caminante cuántico tras 10 pasos" width="85%"></p>
 
-- Los contadores de subida y bajada son inversos uno del otro: su producto es la identidad (comprobado en el cuaderno).
-- Al reutilizar la misma moneda Hadamard en cada paso, las historias interfieren y la distribución no es la campana simétrica de una caminata clásica: el 47,5 % de las mediciones cae en la posición −6.
-- Esa asimetría, y solo 200 muestras, explican por qué el precio cuántico queda por encima del exacto. Esta simulación no demuestra una ventaja cuántica.
+- **Los circuitos son reversibles.** El contador de bajada es el inverso exacto del de subida: su producto es la identidad, comprobado en el cuaderno.
+- **La moneda cuántica deja huella.** Como la misma moneda Hadamard se reutiliza en cada paso, las historias interfieren y la distribución no es la campana simétrica de una caminata clásica: el 47,5 % de las mediciones cae en la posición −6.
+- **Por eso el precio cuántico sale más alto.** Esa asimetría, sumada a solo 200 muestras, aleja el resultado de la fórmula exacta. Es una prueba de concepto en simulador: no demuestra una ventaja cuántica.
+
+## Cómo funciona
+
+Láminas originales de la presentación del hackathon.
+
+### 1. El objetivo: el precio de una opción
+
+<p align="center"><img src="img/presentacion/01.jpg" width="49%"> <img src="img/presentacion/05.jpg" width="49%"></p>
+
+El precio de una call es el pago esperado, descontado al presente: $C = e^{-rT}\,\mathbb{E}[\max(S_T - K, 0)]$. Se estima promediando muchos precios finales $S_T$ simulados.
+
+### 2. El ruido browniano
+
+<p align="center"><img src="img/presentacion/02.jpg" width="49%"> <img src="img/presentacion/03.jpg" width="49%"></p>
+<p align="center"><img src="img/presentacion/04.jpg" width="60%"></p>
+
+El precio sigue $dS_t = \mu S_t\,dt + \sigma S_t\,dW_t$. El término $W_t$ es un proceso de Wiener: una caminata aleatoria con pasos gaussianos. Cada camino de $W$ da un precio final distinto.
+
+### 3. Sumar y restar con qubits
+
+<p align="center"><img src="img/presentacion/06.jpg" width="49%"> <img src="img/presentacion/07.jpg" width="49%"></p>
+
+Una cascada de compuertas Toffoli multicontroladas suma 1 al número guardado en el registro; su inversa resta 1. Controladas por la moneda, forman un paso del caminante.
+
+### 4. La caminata en el registro
+
+<p align="center"><img src="img/presentacion/08.jpg" width="49%"> <img src="img/presentacion/09.jpg" width="49%"></p>
+
+El registro es un anillo: al bajar de 0 se pasa al valor más alto. Por eso la distribución medida aparece repartida entre los dos extremos del registro.
+
+### 5. Medición
+
+<p align="center"><img src="img/presentacion/10.jpg" width="85%"></p>
+
+Histograma original de la presentación, con los resultados tal como los entrega Qiskit (sin invertir el orden de los bits).
 
 ## El cuaderno
 
