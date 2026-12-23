@@ -3,3 +3,4 @@ qiskit-aer>=0.17
 numpy
 matplotlib
 pylatexenc
+sympy
