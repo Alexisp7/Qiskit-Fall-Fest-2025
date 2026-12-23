@@ -2,7 +2,6 @@
 
 <p align="center">
 <a href="hackathon/black_scholes_2025.ipynb"><b>Cuaderno</b></a> ·
-<a href="https://colab.research.google.com/github/Alexisp7/Qiskit-Fall-Fest-2025/blob/main/hackathon/black_scholes_2025.ipynb"><b>Abrir en Colab</b></a> ·
 <a href="hackathon/presentacion.pdf"><b>Presentación</b></a> ·
 <a href="hackathon/notas.pdf"><b>Notas</b></a> ·
 <a href="https://alexisfisteo.vercel.app/blackscholes.html"><b>Página del proyecto</b></a>
@@ -18,17 +17,19 @@ Para valorar una opción financiera, el modelo de Black–Scholes promedia mucho
 
 Caminante de 10 qubits de posición, 10 pasos y 200 mediciones en el simulador de Qiskit Aer (semilla 2025). Opción europea con precio actual 100, precio de ejercicio 100, plazo de 5 años, tasa libre de riesgo del 2 % y volatilidad del 20 %.
 
-| Método | Call | Put |
-| --- | ---: | ---: |
-| Caminante cuántico · 200 muestras | **25,49** | **14,87** |
-| Monte Carlo gaussiano · 200 muestras | 23,83 | 13,83 |
-| Fórmula exacta de Black–Scholes | 22,02 | 12,51 |
+Salida del cuaderno al ejecutarlo. «Lectura directa» es el cálculo tal como estaba en el hackathon; «lectura corregida» invierte el orden de los bits (ver [El cuaderno](#el-cuaderno)).
 
-<p align="center"><img src="img/caminante_hadamard.png" alt="Distribución medida del caminante cuántico tras 10 pasos" width="85%"></p>
+<p align="center"><img src="img/capturas/precios.png" alt="Salida del cuaderno: precios de call y put" width="70%"></p>
+
+<p align="center">
+<img src="img/capturas/histograma_original.png" alt="Histograma guardado en el cuaderno original del hackathon" width="45%">
+<img src="img/capturas/posiciones.png" alt="Posiciones medidas al ejecutar el cuaderno" width="45%">
+</p>
+<p align="center"><sub>Izquierda: histograma guardado en el cuaderno original del hackathon. Derecha: las posiciones medidas al ejecutar el cuaderno, ya leídas con su signo.</sub></p>
 
 - **Los circuitos son reversibles.** El contador de bajada es el inverso exacto del de subida: su producto es la identidad, comprobado en el cuaderno.
-- **La moneda cuántica deja huella.** Como la misma moneda Hadamard se reutiliza en cada paso, las historias interfieren y la distribución no es la campana simétrica de una caminata clásica: el 47,5 % de las mediciones cae en la posición −6.
-- **Por eso el precio cuántico sale más alto.** Esa asimetría, sumada a solo 200 muestras, aleja el resultado de la fórmula exacta. Es una prueba de concepto en simulador: no demuestra una ventaja cuántica.
+- **La moneda cuántica deja huella.** Como la misma moneda Hadamard se reutiliza en cada paso, las historias interfieren y la distribución no es la campana simétrica de una caminata clásica: un solo valor concentra casi la mitad de las mediciones (42,5 % en la corrida original del hackathon y 47,5 % en esta, en la posición −6).
+- **La lectura de los bits cambia el precio.** Con la lectura corregida, la asimetría y las solo 200 muestras alejan el precio de la fórmula exacta. Es una prueba de concepto en simulador: no demuestra una ventaja cuántica.
 
 ## Cómo funciona
 
@@ -84,11 +85,11 @@ jupyter notebook hackathon/black_scholes_2025.ipynb
 
 ¿Cómo se puede representar con qubits la parte aleatoria del modelo de Black–Scholes? Este ejemplo reconstruye la idea del proyecto del Qiskit Fall Fest PUCP 2025 a partir de [mis apuntes](https://alexisfisteo.vercel.app/blackscholes.html). Es una reproducción didáctica posterior. Los parámetros y resultados numéricos corresponden a este ejemplo.
 
-[Ver el cuaderno con resultados](./caminata.ipynb) · [Abrir en Colab](https://colab.research.google.com/github/Alexisp7/Qiskit-Fall-Fest-2025/blob/main/caminata.ipynb) · [Descargar el script](https://raw.githubusercontent.com/Alexisp7/Qiskit-Fall-Fest-2025/main/caminata.py)
+[Ver el cuaderno con resultados](./caminata.ipynb) · [Descargar el script](https://raw.githubusercontent.com/Alexisp7/Qiskit-Fall-Fest-2025/main/caminata.py)
 
 ### Ejecutar el ejemplo
 
-En Colab, ejecuta las celdas de arriba abajo. La primera instala Qiskit. Para correr el script en tu equipo, usa Python 3.12 y descarga el repositorio con Git.
+Para correr el script en tu equipo, usa Python 3.12 y descarga el repositorio con Git.
 
 ```bash
 git clone https://github.com/Alexisp7/Qiskit-Fall-Fest-2025.git
