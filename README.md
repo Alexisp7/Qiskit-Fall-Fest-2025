@@ -27,8 +27,11 @@ Salida del cuaderno al ejecutarlo. «Lectura directa» es el cálculo tal como e
 </p>
 <p align="center"><sub>Izquierda: histograma guardado en el cuaderno original del hackathon. Derecha: las posiciones medidas al ejecutar el cuaderno, ya leídas con su signo.</sub></p>
 
+<p align="center"><img src="img/capturas/inicios.png" alt="Distribución exacta con inicio |0⟩, inicio |1⟩ y las dos juntas" width="100%"></p>
+<p align="center"><sub>Distribución exacta tras 10 pasos, generada con <a href="hackathon/distribucion_exacta.py"><code>hackathon/distribucion_exacta.py</code></a>. El cuaderno usa el primer caso.</sub></p>
+
 - **Los circuitos son reversibles.** El contador de bajada es el inverso exacto del de subida: su producto es la identidad, comprobado en el cuaderno.
-- **La moneda cuántica deja huella.** Como la misma moneda Hadamard se reutiliza en cada paso, las historias interfieren y la distribución no es la campana de una caminata clásica: tiene dos picos, en −6 y +6, y como la moneda empieza en |0⟩ y recibe la Hadamard en cada paso (inicio |0⟩ → H), el de la izquierda es mucho mayor. Calculada de forma exacta ([`hackathon/distribucion_exacta.py`](hackathon/distribucion_exacta.py)), la probabilidad es 43,85 % en −6 y 8,69 % en +6; las mediciones dan 42,5 % en la corrida original del hackathon y 47,5 % en esta. Es el comportamiento conocido del caminante de Hadamard ([Kempe, 2003](https://arxiv.org/abs/quant-ph/0303081)).
+- **La moneda cuántica deja huella.** La moneda recibe la Hadamard en cada paso y es la misma en todos, así que las historias interfieren: la distribución no es la campana de una caminata clásica, sino que tiene dos picos, en −6 y +6. Con inicio |0⟩ → H, el pico de la izquierda concentra el 43,85 % (42,5 % medido en la corrida original del hackathon y 47,5 % en esta). Con inicio |1⟩ → H pasa lo mismo hacia la derecha. Juntando los dos inicios quedan dos picos iguales, de 26,27 % cada uno, y la media vuelve a 0. Es el comportamiento conocido del caminante de Hadamard ([Kempe, 2003](https://arxiv.org/abs/quant-ph/0303081)).
 - **La forma de la distribución cambia el precio.** Estandarizar las posiciones iguala la media y la varianza, pero no la forma de dos picos. Por eso el precio con la lectura corregida sale por encima de la fórmula exacta, y no solo por tener 200 muestras. Es una prueba de concepto en simulador: no demuestra una ventaja cuántica.
 
 ## Cómo funciona
