@@ -1,4 +1,11 @@
-medias con signo: inicio0 -20.77 inicio1 23.13 juntas 1.18
+Paridad put–call: C − P debe ser S0 − K·e^(−rT) = 9.52
+Sin corrección: C − P = 9.21, E[e^(−rT)·S_T] = 99.69 (debe ser 100)
+Con corrección: C − P = 9.52, E[e^(−rT)·S_T] = 100.00
+
+                            Call     Put
 Black–Scholes                22.02   12.51  (+0.0 %, +0.0 %)
-Cuántico 80 pasos juntas     24.00   14.78  (+9.0 %, +18.2 %)
-Híbrido 0,7/0,3              22.61   13.19  (+2.7 %, +5.5 %)
+Cuántico, sin corrección     24.00   14.78  (+9.0 %, +18.2 %)
+Cuántico, con corrección     24.21   14.69  (+9.9 %, +17.5 %)
+Híbrido 0,7/0,3              22.68   13.16  (+3.0 %, +5.2 %)
+
+Curtosis del ruido cuántico estandarizado: 1.36 (normal: 3). Picos en ±1.2σ.
