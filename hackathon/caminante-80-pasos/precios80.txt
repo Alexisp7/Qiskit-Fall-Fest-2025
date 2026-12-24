@@ -1,0 +1,4 @@
+medias con signo: inicio0 -20.77 inicio1 23.13 juntas 1.18
+Black–Scholes                22.02   12.51  (+0.0 %, +0.0 %)
+Cuántico 80 pasos juntas     24.00   14.78  (+9.0 %, +18.2 %)
+Híbrido 0,7/0,3              22.61   13.19  (+2.7 %, +5.5 %)
